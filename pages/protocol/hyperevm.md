@@ -5,7 +5,7 @@
 | Shelf | Protocol (`pages/protocol/`) |
 | Scope | Official execution component for general-purpose contracts. Same consensus as HyperCore. The component, not a dapp directory. |
 | Status | Accepted |
-| Page `as-of` | 2026-09-28 |
+| Page `as-of` | 2026-12-01 |
 | Rank | Claims below are Rank 1 unless a source row says otherwise |
 
 L1 identity and the two-component split live on [What Hyperliquid is](what-hyperliquid-is.md). Rounds, commits, height, and one-block finality live on [HyperBFT](hyperbft.md). Matching and margin execution state live on [HyperCore](hypercore.md). Native transfer, read precompiles, and CoreWriter live on [One state](one-state.md). Fast and slow HyperEVM blocks live on [Dual-block](dual-block.md).
@@ -55,12 +55,14 @@ Chain ID and the fact of a published JSON-RPC host are component identity. Add-n
 
 To move HYPE from HyperCore to HyperEVM, official developer docs say send HYPE to `0x2222222222222222222222222222222222222222`. HYPE links to the native EVM balance, not an ERC-20. Transfer rules, other token system addresses, and link/finalize live on [One state](one-state.md). This page does not reprint them.
 
+HyperEVM→HyperCore transfers are credited on HyperCore only at the next EVM block with timestamp at least 400ms later than the HyperCore block on which the transfer is triggered. Full timing, system addresses, and related rules live on [One state](one-state.md).
+
 The same developer leaf publishes error code 10055 for errors at the boundary between HyperCore and HyperEVM (examples there include nonce errors, insufficient funds, duplicate transaction hashes, or underpriced replacement transactions). That code names the boundary. It is not a troubleshooting guide.
 
 Sources:
 
 - [HyperEVM (developer)](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm.md) — checked 2026-09-28
-- [HyperCore <> HyperEVM transfers](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md) — checked 2026-09-28
+- [HyperCore <> HyperEVM transfers](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md) — checked 2026-12-01
 
 ---
 
@@ -130,6 +132,7 @@ Source: [HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm.md) 
 - Current live gas limits and which block size is the default: not restated here. See [Dual-block](dual-block.md).
 - Whether the hub sentence “write system contracts are not live on mainnet yet” names CoreWriter: **unknown here**. See [One state](one-state.md).
 - JSON-RPC methods, websocket support on the published host, wallet steps, SDKs, and explorers: later Taskmap slots, not this page.
+- Exact interaction of the HyperEVM→HyperCore 400ms timestamp rule with dual-block scheduling: **unknown here**.
 
 ---
 
@@ -142,7 +145,7 @@ Source: [HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm.md) 
 | https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm.md | 1 | 2026-09-28 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm.md | 1 | 2026-09-28 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/dual-block-architecture.md | 1 | 2026-09-28 |
-| https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md | 1 | 2026-09-28 |
+| https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md | 1 | 2026-12-01 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/interacting-with-hypercore.md | 1 | 2026-09-28 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/onboarding/how-to-use-the-hyperevm.md | 1 | 2026-09-28 |
 | https://hyperliquid.xyz/tech | 2 | 2026-09-28 |
