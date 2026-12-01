@@ -27,6 +27,24 @@ Source: [HIP-3: Builder-deployed perpetuals](https://hyperliquid.gitbook.io/hype
 
 ---
 
+## HIP-3* designation (testnet-only)
+
+Official HIP-3 deployer actions page labels a HIP-3* section as (testnet-only).
+
+The HIP-3* designation is an optional `starSchema` field on `PerpDexSchemaInput`. It defaults to `null`, which is a regular HIP-3 venue. This replaces the prior `isStar` boolean.
+
+`starSchema` is an object `{ allowPortfolioMargin: boolean }`.
+
+When `allowPortfolioMargin` is `false`, a user with portfolio margin enabled is restricted on the venue in the same way as a user with `setReduceOnly: true`: the user can only place reduce-only orders and TWAPs, modify orders into reduce-only orders, and cancel.
+
+Designation is only at creation time. No later mutation is documented.
+
+The TypeScript type block on the official page does not yet list `starSchema` (it shows only fullName, collateralToken, oracleUpdater?). The prose in the HIP-3* section is authoritative.
+
+Source: [HIP-3 deployer actions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions) — HIP-3* (testnet-only) / Star actions section, checked 2026-12-01.
+
+---
+
 ## Official grouping of deployer duties
 
 Official HIP-3 page, two numbered responsibilities:
