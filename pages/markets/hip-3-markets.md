@@ -5,7 +5,7 @@
 | Shelf | Markets (`pages/markets/`) |
 | Scope | Official HIP-3 builder-deployed perpetual markets: market definition and deployer duties. Not the HyperCore component. Not HIP-3 margin across DEXs. Not a live listings dump. Not a fee table. Not an API catalog. |
 | Status | Accepted |
-| Page `as-of` | 2026-09-17 |
+| Page `as-of` | 2026-12-01 |
 | Rank | Claims below are Rank 1 unless tagged |
 
 This page does not retell the validator-operated contract-spec table. That stays on [Perpetual markets](perpetual-markets.md). Spot listing stays on [Spot markets](spot-markets.md). Book behaviour stays on [Order types and the book](order-types-and-the-book.md). Across-DEX sharing, no-cross, irreversible cross-enable, per-DEX backstop, and ADL fallback stay on [HIP-3 margin across DEXs](../risk/hip-3-margin.md).
@@ -58,18 +58,28 @@ Source: [HIP-3: Builder-deployed perpetuals](https://hyperliquid.gitbook.io/hype
 
 ## Listing slots and the shared auction
 
-Official HIP-3 page:
+Official HIP-3 deployer actions page, Deployment fees section (preferred for the free-deployment allowance):
+
+- A venue can deploy its first 3 non-mirrored and first 20 mirrored assets for free.
+- Free deployments are used regardless of `maxGas` and do not complete the deploy auction.
+- Reserve deployments become available once the free deployments for that kind of asset are used up.
+
+The older official HIP-3 page still states (coexists; do not invent a combined rule):
 
 - First **3** assets on a perp dex do not require auction participation.
 - Additional assets go through a **Dutch auction** with the same hyperparameters (frequency and minimum price) as the HIP-1 auction.
 - That HIP-3 auction is **shared across all perp dexs**.
 - Official reserve formula: deployers get `7 + 0.2 * n_auction_deployments` reserve deployments usable at the current auction price, **bypassing the auction timer**.
 
+Definitions of mirrored versus non-mirrored beyond the free counts above are **unknown here**. Prefer the Deployment fees section for the free-deployment fact. Do not invent further auction mechanics or a reconciled reserve rule.
+
 HIP-1 auction frequency and minimum price are **unknown here**. They live on the official [HIP-1](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard.md) page and are not copied. There is no accepted HIP-1 corpus page yet. This Issue does not open one.
 
 This page is not a live list of HIP-3 coins.
 
-Source: [HIP-3: Builder-deployed perpetuals](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals.md) — checked 2026-09-17.
+Source: [HIP-3 deployer actions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions) — Deployment fees section, checked 2026-12-01.
+
+Source: [HIP-3: Builder-deployed perpetuals](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals.md) — checked 2026-12-01 (older text still present).
 
 ---
 
@@ -142,6 +152,7 @@ Source: [HIP-3: Builder-deployed perpetuals](https://hyperliquid.gitbook.io/hype
 - Alignment-condition details for reduced fees: official text says the condition is being updated.
 - HIP-3-specific contract-spec table (tick, lot, funding impact): **not published** on the HIP-3 page.
 - Oracle / mark formula for a given HIP-3 market: **unknown here** beyond deployer-defined and slashable.
+- Definition of mirrored versus non-mirrored assets beyond the free-deployment counts: **unknown here**.
 
 ---
 
@@ -149,5 +160,6 @@ Source: [HIP-3: Builder-deployed perpetuals](https://hyperliquid.gitbook.io/hype
 
 | URL | Rank | Checked |
 |-----|------|---------|
-| https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals.md | 1 | 2026-09-17 |
+| https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions | 1 | 2026-12-01 |
+| https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals.md | 1 | 2026-12-01 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard.md | 1 | 2026-09-17 |
