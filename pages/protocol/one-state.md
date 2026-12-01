@@ -5,7 +5,7 @@
 | Shelf | Protocol (`pages/protocol/`) |
 | Scope | How HyperCore and HyperEVM share HyperBFT and pass value or reads. Native transfer as an L1 mechanism. |
 | Status | Accepted |
-| Page `as-of` | 2026-09-16 |
+| Page `as-of` | 2026-12-01 |
 | Rank | All claims below are Rank 1 |
 
 This page does not cover dual-block production, validators, how a user moves balances in the app, market products, or how to call the API. Identity of the L1 and the two execution names lives on [What Hyperliquid is](what-hyperliquid-is.md).
@@ -56,12 +56,13 @@ HYPE back to HyperCore is sent as transaction value to `0x2222222222222222222222
 
 ### Timing of the two directions
 
-Official interaction-timings page:
+Official transfers page (current as of this check): The transfer on HyperCore is delayed until the next EVM block with timestamp at least 400ms later than the HyperCore block on which the transfer is triggered. This applies to HyperEVM→HyperCore transfers (ERC-20 transfer to system address or HYPE as transaction value).
 
-- Transfers from HyperCore to HyperEVM are queued on the L1 until the next HyperEVM block.
-- Transfers from HyperEVM to HyperCore happen in the same L1 block as the HyperEVM block, immediately after the HyperEVM block is built.
+An older official interaction-timings page states that transfers from HyperEVM to HyperCore happen in the same L1 block as the HyperEVM block, immediately after the HyperEVM block is built. Per source rank, the later official as-of on the transfers page is the current statement of the credit timing.
 
-On an L1 block that produces a HyperEVM block, official order is: L1 block built, then EVM block built, then EVM → Core transfers processed, then CoreWriter actions processed.
+Transfers from HyperCore to HyperEVM remain queued on the L1 until the next HyperEVM block, per the interaction-timings page.
+
+On an L1 block that produces a HyperEVM block, official order is: L1 block built, then EVM block built, then EVM → Core transfers processed, then CoreWriter actions processed. The precise interaction of the 400ms timestamp rule with dual-block scheduling is **unknown here**.
 
 Why some L1 blocks produce a HyperEVM block and others do not is **out of this page's scope** (dual-block).
 
@@ -78,7 +79,7 @@ How a stranger clicks the app, signs a particular API body, or chooses a wallet 
 
 Sources:
 
-- [HyperCore <> HyperEVM transfers](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md) — checked 2026-09-16
+- [HyperCore <> HyperEVM transfers](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md) — checked 2026-12-01
 - [HyperEVM (developer)](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm.md) — checked 2026-09-16
 - [Interaction timings](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/interaction-timings.md) — checked 2026-09-16
 
@@ -119,6 +120,7 @@ Sources:
 - Whether “write system contracts are not live on mainnet” (HyperEVM hub) names the CoreWriter contract at `0x333…3`: **unknown here**.
 - Atomicity, failure, and revert behaviour when a system `transfer` on the EVM side does not match Core credit: official docs warn there are no guarantees about what `transfer` does; further failure cases are **unknown here**.
 - Linking steps as a signed API sequence: out of scope (tooling). That a link must exist before conversion is in scope above.
+- Exact relationship of the 400ms timestamp delay to dual-block (small/large) scheduling: **unknown here**.
 
 ---
 
@@ -130,6 +132,6 @@ Sources:
 | https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview.md | 1 | 2026-09-16 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm.md | 1 | 2026-09-16 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm.md | 1 | 2026-09-16 |
-| https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md | 1 | 2026-09-16 |
+| https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/hypercore-less-than-greater-than-hyperevm-transfers.md | 1 | 2026-12-01 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/interaction-timings.md | 1 | 2026-09-16 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/interacting-with-hypercore.md | 1 | 2026-09-16 |
