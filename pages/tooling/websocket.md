@@ -5,7 +5,7 @@
 | Shelf | APIs and tooling (`pages/tooling/`) |
 | Scope | Official WebSocket subscriptions, post-over-WS, and disconnect/reconnect as published on the four Rank 1 Websocket pages. Not the Info catalog. Not the Exchange-action catalog. Not HyperEVM JSON-RPC. Not hosts and paths (those stay on `api-servers.md`). Not signing walkthroughs or SDK usage. Not market, fee, or risk meaning of subscribed data. |
 | Status | Accepted |
-| Page `as-of` | 2026-09-17 |
+| Page `as-of` | 2026-12-01 |
 | Rank | Claims below are Rank 1 unless tagged |
 
 This page does not reprint Info request types, Exchange action types, signing construction, official SDK usage, rate-limit weight tables, or HyperEVM JSON-RPC methods. WebSocket hosts are recorded on [`api-servers.md`](api-servers.md). Point there. Info read types stay on [`info-endpoint.md`](info-endpoint.md). Signed POST `/exchange` actions stay on [`exchange-endpoint.md`](exchange-endpoint.md).
@@ -24,7 +24,7 @@ Official hub also points at the Python SDK for TypeScript-style type defs and ex
 
 Mainnet and testnet WebSocket URLs are already recorded on [`api-servers.md`](api-servers.md). Official hub examples use those same URLs. They are not restated here as a new servers page.
 
-Sources: [Websocket](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket.md); [llms.txt](https://hyperliquid.gitbook.io/hyperliquid-docs/llms.txt) — checked 2026-09-17.
+Sources: [Websocket](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket.md); [llms.txt](https://hyperliquid.gitbook.io/hyperliquid-docs/llms.txt) — checked 2026-09-17 (grouping unchanged on 2026-12-01 check).
 
 ---
 
@@ -39,7 +39,7 @@ Sources: [Websocket](https://hyperliquid.gitbook.io/hyperliquid-docs/for-develop
 | Post requests | Post-over-WS wrapper for HTTP info requests and signed actions |
 | Timeouts and heartbeats | Keep-alive |
 
-Sources: [Websocket](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket.md); [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md); [Post requests](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/post-requests.md); [Timeouts and heartbeats](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/timeouts-and-heartbeats.md); [llms.txt](https://hyperliquid.gitbook.io/hyperliquid-docs/llms.txt) — checked 2026-09-17.
+Sources: [Websocket](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket.md); [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md); [Post requests](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/post-requests.md); [Timeouts and heartbeats](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/timeouts-and-heartbeats.md); [llms.txt](https://hyperliquid.gitbook.io/hyperliquid-docs/llms.txt) — checked 2026-12-01 for Subscriptions; others 2026-09-17 (unchanged).
 
 ---
 
@@ -58,7 +58,7 @@ Official Subscriptions page adds: subscription ack provides a snapshot of previo
 
 This page records that published rule. It does not invent a reconnect procedure beyond snapshot-ack plus the corresponding info request.
 
-Sources: [Websocket](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket.md); [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md) — checked 2026-09-17.
+Sources: [Websocket](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket.md); [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md) — checked 2026-09-17 (Subscriptions rechecked 2026-12-01; rule unchanged).
 
 ---
 
@@ -86,46 +86,51 @@ Official Subscriptions page envelope:
 
 Unsubscribe uses the same object with `"method": "unsubscribe"`. Official: `subscription` must match the original subscribe object. Official: unsubscribing one feed does not affect other active subscriptions; multiple feeds need multiple unsubscribe messages.
 
-Source: [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md) — checked 2026-09-17.
+Source: [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md) — checked 2026-12-01.
 
 ---
 
 ## Published subscription types
 
-Official numbered catalog on the Subscriptions page, page order, checked 2026-09-17. Channel payload meaning stays off this page.
+Official numbered catalog on the Subscriptions page, page order, checked 2026-12-01. Channel payload meaning stays off this page.
 
 | # | `type` | Published subscription fields |
 |---|--------|-------------------------------|
-| 1 | `allMids` | Optional `dex` (default first perp dex; spot mids only with first perp dex) |
-| 2 | `notification` | `user` |
-| 3 | `webData3` | `user` |
-| 4 | `twapStates` | `user`, `dex` |
-| 5 | `clearinghouseState` | `user`, `dex` |
-| 6 | `openOrders` | `user`, `dex` |
-| 7 | `candle` | `coin`, `interval`. Official supported intervals: `1m`, `3m`, `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `8h`, `12h`, `1d`, `3d`, `1w`, `1M` |
-| 8 | `l2Book` | `coin`. Optional: `nSigFigs`, `mantissa`, `fast` (official: 5 levels if fast, 20 if slow) |
-| 9 | `trades` | `coin` |
-| 10 | `orderUpdates` | `user` |
-| 11 | `userEvents` | `user`. Official note: channel name for these messages is `"channel": "user"` |
-| 12 | `userFills` | `user`. Optional: `aggregateByTime` |
-| 13 | `userFundings` | `user` |
-| 14 | `userNonFundingLedgerUpdates` | `user` |
-| 15 | `activeAssetCtx` | `coin` |
-| 16 | `activeAssetData` | `user`, `coin`. Official note: only supports perps |
-| 17 | `userTwapSliceFills` | `user` |
-| 18 | `userTwapHistory` | `user` |
-| 19 | `bbo` | `coin` |
-| 20 | `spotState` | `user`. Optional: `isPortfolioMargin` |
-| 21 | `allDexsClearinghouseState` | `user` |
-| 22 | `allDexsAssetCtxs` | None beyond `type` |
-| 23 | `outcomeMetaUpdates` | None beyond `type` |
-| 24 | `fastAssetCtxs` | None beyond `type`. Official encoding: payload is base64 + raw DEFLATE (no zlib/gzip wrapper); first message is a snapshot, later messages only updated coins |
+| 1 | `notification` | `user` |
+| 2 | `webData3` | `user` |
+| 3 | `twapStates` | `user`, `dex` |
+| 4 | `clearinghouseState` | `user`, `dex` |
+| 5 | `openOrders` | `user`, `dex` |
+| 6 | `candle` | `coin`, `interval`. Official supported intervals: `1m`, `3m`, `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `8h`, `12h`, `1d`, `3d`, `1w`, `1M` |
+| 7 | `l2Book` | `coin`. Optional: `nSigFigs`, `mantissa` (fast option absent) |
+| 8 | `trades` | `coin` |
+| 9 | `orderUpdates` | `user` |
+| 10 | `userEvents` | `user`. Official note: channel name for these messages is `"channel": "user"` |
+| 11 | `userFills` | `user`. Optional: `aggregateByTime` |
+| 12 | `userFundings` | `user` |
+| 13 | `userNonFundingLedgerUpdates` | `user` |
+| 14 | `activeAssetCtx` | `coin` |
+| 15 | `activeAssetData` | `user`, `coin`. Official note: only supports perps |
+| 16 | `userTwapSliceFills` | `user` |
+| 17 | `userTwapHistory` | `user` |
+| 18 | `bbo` | `coin` |
+| 19 | `spotState` | `user`. Optional: `isPortfolioMargin` |
+| 20 | `allDexsClearinghouseState` | `user` |
+| 21 | `outcomeMetaUpdates` | None beyond `type` |
+| 22 | `fastAssetCtxs` | None beyond `type`. Official encoding: payload is base64 + raw DEFLATE (no zlib/gzip wrapper); first message is a snapshot, later messages only updated coins. Numeric fields (markPx, midPx) are strings. |
+| 23 | `l2` | `c` (coin). Optional: `s` (significant figures), `m` (mantissa) — same behavior as `l2Book`. First message is a full book snapshot (up to 20 levels); subsequent are diffs (uncompressed `u` or base64+raw-DEFLATE `c`). Diff levels use string price/size. |
+| 24 | `pac` | None beyond `type`. Official encoding: base64 + raw DEFLATE (same as fastAssetCtxs). Structure: array of [dex, ctxs] pairs. First message snapshot; subsequent partial updates. Numeric fields are strings. |
+| 25 | `sac` | None beyond `type`. Official encoding: base64 + raw DEFLATE (same as fastAssetCtxs). Structure: Record keyed by coin of partial spot asset contexts. First message snapshot; subsequent partial. Numeric fields are strings. |
+| 26 | `allMids` | Optional `dex`. Official: deprecated, use `fastAssetCtxs`. Numeric mids are strings. |
+| 27 | `allDexsAssetCtxs` | None beyond `type`. Official: deprecated, use `pac`. |
 
 Other types use their type name as channel unless the page states otherwise (`userEvents` above).
 
+Numeric fields in published types (prices, sizes, mids, markPx, midPx, and related asset-context values) are strings, not native numbers. This preserves precision.
+
 The Subscriptions “Examples” block still shows `{ "type": "webData", "user": "…" }`. That string is not in the numbered catalog (the catalog name is `webData3`). Whether `webData` remains a live type is **unknown**. This page does not assert it from the example.
 
-Source: [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md) — checked 2026-09-17.
+Source: [Subscriptions](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md) — checked 2026-12-01.
 
 ---
 
@@ -157,7 +162,7 @@ Official examples on that page wrap one Info `l2Book` payload and one Exchange `
 
 Signatures inside an `action` payload stay off this page.
 
-Source: [Post requests](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/post-requests.md) — checked 2026-09-17.
+Source: [Post requests](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/post-requests.md) — checked 2026-09-17 (unchanged on 2026-12-01 for these points).
 
 ---
 
@@ -189,7 +194,7 @@ Source: [Post requests](https://hyperliquid.gitbook.io/hyperliquid-docs/for-deve
 | URL | Rank | Checked |
 |-----|------|---------|
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket.md | 1 | 2026-09-17 |
-| https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md | 1 | 2026-09-17 |
+| https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions.md | 1 | 2026-12-01 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/post-requests.md | 1 | 2026-09-17 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/timeouts-and-heartbeats.md | 1 | 2026-09-17 |
 | https://hyperliquid.gitbook.io/hyperliquid-docs/llms.txt | 1 | 2026-09-17 |
